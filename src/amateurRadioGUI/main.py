@@ -143,7 +143,7 @@ class GUI:
         # Ensure Next is disabled initially until an answer is checked
         self.next_button.config(state="disabled")
 
-        # Load the first question into the UI
+        # Load the first question into the UI 
         # applying the returned data to widgets).
         self.load_question()
 
