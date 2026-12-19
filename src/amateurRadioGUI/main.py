@@ -188,56 +188,26 @@ class GUI:
     def check_answer(self):
         """Evaluate the selected answer, show feedback, and save the result.
 
-        sel = self.selected_answer.get()
-        if not sel:
-            messagebox.showwarning("No selection", "Please select an answer first.")
-            return
-        try:
-            selected_index = int(sel)
-        except ValueError:
-            messagebox.showwarning("Selection error", "Invalid selection.") 
-            return
-        # print(selected_index)
-        if self.french_mode:
-            selected_index -= 8 # french mode buttons are index 8-11 in the questions and we grab directly from the questions, but because they go into the list as 0-3, we subtract 8
-        selected_answer_text = self.choice_buttons[selected_index].cget("text").strip()
-        correct_answer_text = self.correct_answer_text.strip()
         # Ensure button states reflect a freshly loaded question
         self.on_next_question()
 
-        if selected_answer_text == correct_answer_text:
-            messagebox.showinfo("Result", "Correct!")
-            self.correct_count += 1
-            self.check_answer_button.config(state="disabled")
-            self.next_button.config(state="normal")
-        else:
-            messagebox.showinfo("Result", f"Wrong! The correct answer was: {correct_answer_text}")
-            self.check_answer_button.config(state="disabled")
-            self.next_button.config(state="normal")
+    def bind_keys(self):
+        """Bind keyboard shortcuts for answer selection and button actions."""
+        self.root.bind("<Return>", self.enter_key_router)
+        self.root.bind("1", lambda e: self.choice_buttons[0].invoke())
+        self.root.bind("2", lambda e: self.choice_buttons[1].invoke())
+        self.root.bind("3", lambda e: self.choice_buttons[2].invoke())
+        self.root.bind("4", lambda e: self.choice_buttons[3].invoke())
 
-        try:
-            os.makedirs(os.path.join(SCRIPT_DIR, "data", "user_answers"), exist_ok=True)
-            with open(os.path.join(SCRIPT_DIR, "data", "user_answers", f"user_answers_{self.timestamp}.txt"), "a", encoding="utf-8") as f:
-                f.write(f"Q: {self.question_label.cget('text')}\n")
-                f.write(f"Selected: {selected_answer_text}\n")
-                f.write(f"Correct: {correct_answer_text}\n\n")
-                f.write("-" * 40 + "\n\n")
-        except Exception as e:
-            messagebox.showerror("File Error", f"An error occurred while saving your answer: {e}")
+    def bind_events(self):
+        """Bind additional events for window management and interactions."""
+        self.root.bind("<<AnswerChecked>>", self.on_answer_checked)
+        self.root.bind("<<NextQuestion>>", self.on_next_question)
+        self.root.bind("<<CorrectAnswer>>", self.correct_answer)
 
-        self.total_count += 1
-        self.current_question_index += 1
-        self.qa_so_far_var.set(f"Questions Answered: {self.total_count}")
-        self.correct_so_far_var.set(f"Correct Answers: {self.correct_count}")
-        self.next_button.config(state="normal")
-        if self.total_count >= 100:
-            messagebox.showinfo("Test Complete", f"You've completed the test! Your score: {self.correct_count}/100")
-            self.check_answer_button.config(state="disabled")
-            self.next_button.config(state="disabled")
-
-    def open_calculators(self):
-        """Open the calculators window (delegates to `Calculators`)."""
-        calcu = Calculators(self)
+    # def open_calculators(self):
+    #     """Open the calculators window (delegates to `Calculators`)."""
+    #     Calculators(self)
 
     def open_references(self):
         """Open the Q-code reference window (delegates to `QCodes`)."""
