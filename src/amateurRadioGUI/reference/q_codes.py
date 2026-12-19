@@ -18,8 +18,26 @@ class QCodes:
             parent: The application GUI instance that contains `root`.
         """
         self.parent = parent
+        self.ui_text = {
+            "window_title": {
+                False: "Q-Codes Reference",
+                True: "Reference des codes Q",
+            },
+            "search": {
+                False: "Search:",
+                True: "Recherche :",
+            },
+            "code": {
+                False: "Code",
+                True: "Code",
+            },
+            "meaning": {
+                False: "Meaning / Example",
+                True: "Signification / Exemple",
+            },
+        }
         self.q_codes_window = tk.Toplevel(self.parent.root)
-        self.q_codes_window.title("Q-Codes Reference")
+        self.q_codes_window.title(self.t("window_title"))
         self.q_codes_window.geometry("600x600")
         self.q_codes_window.transient(self.parent.root)
         self.q_codes_window.lift()
@@ -29,7 +47,7 @@ class QCodes:
         # Search box
         search_frame = tk.Frame(self.q_codes_window)
         search_frame.pack(fill="x", padx=8, pady=6)
-        tk.Label(search_frame, text="Search:").pack(side="left")
+        tk.Label(search_frame, text=self.t("search")).pack(side="left")
         self.search_var = tk.StringVar()
         search_entry = tk.Entry(search_frame, textvariable=self.search_var)
         search_entry.pack(side="left", fill="x", expand=True, padx=(6, 0))
@@ -38,8 +56,8 @@ class QCodes:
         # Treeview as a lookup table
         columns = ("code", "meaning")
         self.tree = ttk.Treeview(self.q_codes_window, columns=columns, show="headings")
-        self.tree.heading("code", text="Code")
-        self.tree.heading("meaning", text="Meaning / Example")
+        self.tree.heading("code", text=self.t("code"))
+        self.tree.heading("meaning", text=self.t("meaning"))
         self.tree.column("code", width=90, anchor="center")
         self.tree.column("meaning", width=450, anchor="w")
 
@@ -115,6 +133,10 @@ class QCodes:
 
         self._populate_tree(self.entries)
 
+    def t(self, key):
+        """Return localized text for the reference window."""
+        return self.ui_text[key][self.parent.french_mode]
+
     def _populate_tree(self, entries):
         """Populate the `Treeview` with the provided entries.
 
@@ -131,7 +153,7 @@ class QCodes:
                 preview = preview[:237] + "..."
             self.tree.insert("", "end", values=(code, preview))
 
-    def _on_search(self, event=None): # pylint: disable=unused-argument
+    def _on_search(self, _event=None):
         """Filter the displayed entries using the search box content.
 
         Performs a case-insensitive substring match against the code and

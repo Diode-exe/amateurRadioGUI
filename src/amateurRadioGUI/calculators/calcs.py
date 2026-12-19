@@ -29,8 +29,31 @@ class Calculators:
         self.final_result = None
         self.calculate_button = None
 
+        self.ui_text = {
+            "window_title": {
+                False: "Calculators",
+                True: "Calculateurs",
+            },
+            "ohms": {
+                False: "Ohm's Law",
+                True: "Loi d'Ohm",
+            },
+            "wavelength": {
+                False: "Wavelength",
+                True: "Longueur d'onde",
+            },
+            "reduced_power": {
+                False: "Reduced Power",
+                True: "Puissance reduite",
+            },
+            "frequency_meter": {
+                False: "Frequency/Meter",
+                True: "Frequence/Metres",
+            },
+        }
+
         self.calc_window = tk.Toplevel(self.parent.root)
-        self.calc_window.title("Calculators")
+        self.calc_window.title(self.t("window_title"))
         self.calc_window.geometry("300x200")
         self.calc_window.transient(self.parent.root)
         self.calc_window.lift()  # Bring the window to the front
@@ -42,10 +65,14 @@ class Calculators:
 
         Buttons are created using `ttk.Button` and wired to `open_calculator`.
         """
-        calculator_names = ["Ohm's Law", "Wavelength", "Reduced Power", "Frequency/Meter"]
-        for name in calculator_names:
-            btn = ttk.Button(self.calc_window, text=name, width=20, command=lambda n=name: self.open_calculator(n))
+        calculator_keys = ["ohms", "wavelength", "reduced_power", "frequency_meter"]
+        for key in calculator_keys:
+            btn = ttk.Button(self.calc_window, text=self.t(key), width=20, command=lambda n=key: self.open_calculator(n))
             btn.pack(pady=5)
+
+    def t(self, key):
+        """Return localized text for the calculators launcher."""
+        return self.ui_text[key][self.parent.french_mode]
 
     def open_calculator(self, name):
         """Instantiate and open the named calculator.
@@ -54,15 +81,15 @@ class Calculators:
             name: Human-readable name of the calculator to open.
         """
         # messagebox.showinfo("Calculator", f"Opening {name} calculator (not implemented yet).")
-        if name == "Ohm's Law":
+        if name == "ohms":
             ohms_calculator = OhmsLawCalculator(self.parent)
             ohms_calculator.open_ohms_law_calculator()
-        elif name == "Wavelength":
+        elif name == "wavelength":
             wavelength_calculator = WavelengthCalculator(self.parent)
             wavelength_calculator.open_wavelength_calculator()
-        elif name == "Reduced Power":
+        elif name == "reduced_power":
             reduced_power_calculator = ReducedPowerCalculator(self.parent)
             reduced_power_calculator.open_reduced_power_calculator()
-        elif name == "Frequency/Meter":
+        elif name == "frequency_meter":
             frequency_meter_converter = FrequencyMeterConverter(self.parent)
             frequency_meter_converter.open_frequency_converter()

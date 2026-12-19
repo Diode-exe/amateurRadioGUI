@@ -7,7 +7,7 @@ attached to the application's main `root` window.
 """
 
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 class FrequencyMeterConverter:
     """UI helper for converting between MHz and meters.
@@ -34,6 +34,53 @@ class FrequencyMeterConverter:
         self.converter_window = None
         self.meters_entry = None
 
+        self.ui_text = {
+            "window_title": {
+                False: "Frequency Meter Converter",
+                True: "Convertisseur frequence-metres",
+            },
+            "frequency": {
+                False: "Frequency (MHz):",
+                True: "Frequence (MHz) :",
+            },
+            "or": {
+                False: "Or",
+                True: "Ou",
+            },
+            "meters": {
+                False: "Meters:",
+                True: "Metres :",
+            },
+            "convert": {
+                False: "Convert",
+                True: "Convertir",
+            },
+            "input_error_title": {
+                False: "Input Error",
+                True: "Erreur de saisie",
+            },
+            "both_values": {
+                False: "Please enter a value for either frequency or wavelength, not both.",
+                True: "Veuillez saisir une valeur pour la frequence ou la longueur d'onde, pas les deux.",
+            },
+            "missing_value": {
+                False: "Please enter a value for either frequency or wavelength.",
+                True: "Veuillez saisir une valeur pour la frequence ou la longueur d'onde.",
+            },
+            "valid_number": {
+                False: "Please enter a valid number for frequency or wavelength.",
+                True: "Veuillez entrer un nombre valide pour la frequence ou la longueur d'onde.",
+            },
+            "wavelength_result": {
+                False: "Wavelength: {value:.2f} meters",
+                True: "Longueur d'onde : {value:.2f} metres",
+            },
+            "frequency_result": {
+                False: "Frequency: {value:.2f} MHz",
+                True: "Frequence : {value:.2f} MHz",
+            },
+        }
+
     def open_frequency_converter(self):
         """Create and display the converter window.
 
@@ -45,7 +92,7 @@ class FrequencyMeterConverter:
         `self.result_label`.
         """
         self.converter_window = tk.Toplevel(self.parent.root)
-        self.converter_window.title("Frequency Meter Converter")
+        self.converter_window.title(self.t("window_title"))
         self.converter_window.geometry("300x150")
         self.converter_window.transient(self.parent.root)
         self.converter_window.lift()  # Bring the window to the front
@@ -53,21 +100,27 @@ class FrequencyMeterConverter:
         self.converter_window.bind("<Return>", lambda event: self.convert_frequency())  # Bind Enter key to convert
         self.converter_window.bind("<Escape>", lambda event: self.converter_window.destroy())  # Bind Escape key to close the window
 
-        ttk.Label(self.converter_window, text="Frequency (MHz):").grid(row=0, column=0, padx=5, pady=5)
+        ttk.Label(self.converter_window, text=self.t("frequency")).grid(row=0, column=0, padx=5, pady=5)
         self.frequency_entry = ttk.Entry(self.converter_window)
         self.frequency_entry.grid(row=0, column=1, padx=5, pady=5)
 
-        ttk.Label(self.converter_window, text="Or").grid(row=1, column=0, columnspan=2, pady=5)
+        ttk.Label(self.converter_window, text=self.t("or")).grid(row=1, column=0, columnspan=2, pady=5)
 
-        ttk.Label(self.converter_window, text="Meters: ").grid(row=2, column=0, padx=5, pady=5)
+        ttk.Label(self.converter_window, text=self.t("meters")).grid(row=2, column=0, padx=5, pady=5)
         self.meters_entry = ttk.Entry(self.converter_window)
         self.meters_entry.grid(row=2, column=1, padx=5, pady=5)
 
-        self.convert_button = ttk.Button(self.converter_window, text="Convert", command=self.convert_frequency)
+        self.convert_button = ttk.Button(self.converter_window, text=self.t("convert"), command=self.convert_frequency)
         self.convert_button.grid(row=3, column=0, pady=5)
 
         self.result_label = ttk.Label(self.converter_window, text="")
         self.result_label.grid(row=3, column=1, pady=5)
+
+    def t(self, key, **kwargs):
+        text = self.ui_text[key][self.parent.french_mode]
+        if kwargs:
+            return text.format(**kwargs)
+        return text
 
     def convert_frequency(self):
         """Read inputs, perform conversion, and display the result.
@@ -88,20 +141,20 @@ class FrequencyMeterConverter:
         """
         try:
             if self.frequency_entry.get() and self.meters_entry.get():
-                tk.messagebox.showerror("Input Error", "Please enter a value for either frequency or wavelength, not both.")
-
+                messagebox.showerror(self.t("input_error_title"), self.t("both_values"))
+            
             elif self.frequency_entry.get():
                 frequency_mhz = float(self.frequency_entry.get())
                 meters = 300 / frequency_mhz
-                self.result_label.config(text=f"Wavelength: {meters:.2f} meters")
+                self.result_label.config(text=self.t("wavelength_result", value=meters))
 
             elif self.meters_entry.get():
                 meters = float(self.meters_entry.get())
                 frequency_mhz = 300 / meters
-                self.result_label.config(text=f"Frequency: {frequency_mhz:.2f} MHz")
+                self.result_label.config(text=self.t("frequency_result", value=frequency_mhz))
 
             else:
-                tk.messagebox.showerror("Input Error", "Please enter a value for either frequency or wavelength.")
+                messagebox.showerror(self.t("input_error_title"), self.t("missing_value"))
 
         except ValueError:
-            tk.messagebox.showerror("Input Error", "Please enter a valid number for frequency or wavelength.")
+            messagebox.showerror(self.t("input_error_title"), self.t("valid_number"))
