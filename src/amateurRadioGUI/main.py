@@ -120,7 +120,7 @@ class GUI:
         self.choice_buttons = []
         if not self.french_mode:
             # english mode
-            for i in range(4):
+            for i in range(3):
                 btn = tk.Radiobutton(self.root, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
                 btn.pack(anchor="w")
                 self.choice_buttons.append(btn)
@@ -182,6 +182,7 @@ class GUI:
         # clear selection and update radiobuttons
         self.selected_answer.set("")
         for i, btn in enumerate(self.choice_buttons):
+            print(i)
             btn.config(text=shuffled[i])
             btn.deselect()
 
