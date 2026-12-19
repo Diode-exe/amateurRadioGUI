@@ -64,6 +64,8 @@ class GUI:
             # correct_answer = qa_derive_from[2].strip()
             # four_answers = qa_derive_from[2:6]
 
+        self.question_id_index = 0
+
         try:
             with open(QUESTIONS_PATH, encoding="utf-8") as f:
                 questions = [l for l in f.readlines() if l.strip()]
@@ -89,6 +91,11 @@ class GUI:
         self.timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 
         self.current_question_index = 0
+        self.question_id = None
+        
+        self.id_to_name = {
+            
+        }
 
         self.root = tk.Tk()
         self.root.title("Amateur Radio License Practice Test")
@@ -164,6 +171,7 @@ class GUI:
         # line to derive question and answer from
         # qa_derive_from = random.choice(self.hundred_random_questions).split(";")
         qa_derive_from = self.hundred_random_questions[self.current_question_index].split(";")
+        self.question_id = qa_derive_from[self.question_id_index].strip() 
         # print(f"DEBUG: qa_derive_from = {qa_derive_from}")  # Debug print to check the structure of the question data
         question = qa_derive_from[self.question_index].strip()
         # print(f"DEBUG: question = {question}")  # Debug print to check the extracted question
@@ -225,6 +233,7 @@ class GUI:
         try:
             os.makedirs(os.path.join(SCRIPT_DIR, "data", "user_answers"), exist_ok=True)
             with open(os.path.join(SCRIPT_DIR, "data", "user_answers", f"user_answers_{self.timestamp}.txt"), "a", encoding="utf-8") as f:
+                f.write(f"Question ID: {self.question_id}\n")
                 f.write(f"Q: {self.question_label.cget('text')}\n")
                 f.write(f"Selected: {selected_answer_text}\n")
                 f.write(f"Correct: {correct_answer_text}\n\n")
