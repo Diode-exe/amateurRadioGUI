@@ -188,6 +188,24 @@ class GUI:
     def check_answer(self):
         """Evaluate the selected answer, show feedback, and save the result."""
 
+        Compares the user's selection to the stored correct answer, updates
+        score counters, writes a record to a per-run answers file, and
+        advances internal indices so the next question can be shown.
+        """
+        sel = self.selected_answer.get()
+        if not sel:
+            messagebox.showwarning("No selection", "Please select an answer first.")
+            return
+        try:
+            selected_index = int(sel)
+        except ValueError:
+            messagebox.showwarning("Selection error", "Invalid selection.") 
+            return
+        # print(selected_index)
+        if self.french_mode:
+            selected_index -= 8 # french mode buttons are index 8-11 in the questions and we grab directly from the questions, but because they go into the list as 0-3, we subtract 8
+        selected_answer_text = self.choice_buttons[selected_index].cget("text").strip()
+        correct_answer_text = self.correct_answer_text.strip()
         # Ensure button states reflect a freshly loaded question
         self.on_next_question()
 
