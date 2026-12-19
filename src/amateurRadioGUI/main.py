@@ -122,7 +122,7 @@ class GUI:
         self.choice_buttons = []
         if not self.french_mode:
             # english mode
-            for i in range(3):
+            for i in range(4):
                 btn = tk.Radiobutton(self.root, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
                 btn.pack(anchor="w")
                 self.choice_buttons.append(btn)
@@ -169,7 +169,7 @@ class GUI:
         # print(f"DEBUG: question = {question}")  # Debug print to check the extracted question
         correct_answer = qa_derive_from[self.correct_answer_index].strip()
         # print(f"DEBUG: correct_answer = {correct_answer}")  # Debug print to check the extracted correct answer
-        four_answers = qa_derive_from[self.four_answers_start_index:self.four_answers_end_index]
+        four_answers = qa_derive_from[self.four_answers_start_index:self.four_answers_end_index + 1] # adding 1 here works, because slicing doesn't catch the end one, the 5th item. No idea why
         # print(f"DEBUG: four_answers = {four_answers}")  # Debug print to check the extracted answer choices
 
         # print(question)
@@ -179,12 +179,14 @@ class GUI:
         self.question_label.config(text=question)
         # shuffle the answers but keep the correct answer text for checking
         shuffled = four_answers.copy()
+        # for shuffle in shuffled:
+        #     print(f"DEBUG: shuffle = {shuffle}")
         random.shuffle(shuffled)
         self.correct_answer_text = correct_answer
         # clear selection and update radiobuttons
         self.selected_answer.set("")
         for i, btn in enumerate(self.choice_buttons):
-            print(i)
+            # print(i)
             btn.config(text=shuffled[i])
             btn.deselect()
 
