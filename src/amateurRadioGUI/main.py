@@ -201,6 +201,9 @@ class GUI:
         except ValueError:
             messagebox.showwarning("Selection error", "Invalid selection.")
             return
+        # print(selected_index)
+        if self.french_mode:
+            selected_index -= 8 # french mode buttons are index 8-11 in the questions and we grab directly from the questions, but because they go into the list as 0-3, we subtract 8
         selected_answer_text = self.choice_buttons[selected_index].cget("text").strip()
         correct_answer_text = self.correct_answer_text.strip()
 
