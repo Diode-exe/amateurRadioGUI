@@ -234,7 +234,7 @@ class GUI:
 
         self.total_count += 1
         self.current_question_index += 1
-        self.qa_so_far_var.set(f"Questions Answered: {self.total_count}")
+        self.qa_so_far_var.set(f"Questions Answered: {self.total_count}/100")
         self.correct_so_far_var.set(f"Correct Answers: {self.correct_count}")
         self.next_button.config(state="normal")
         if self.total_count >= 100:
