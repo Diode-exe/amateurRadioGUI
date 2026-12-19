@@ -2,7 +2,6 @@ import os
 import requests
 import zipfile
 
-
 class NetworkUtils:
     def __init__(self):
         self.SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

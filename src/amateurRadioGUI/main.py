@@ -10,17 +10,19 @@ import tkinter as tk
 from tkinter import messagebox
 import random
 import datetime
+import pathlib
 
 from utils.network_utils import NetworkUtils
 from calculators.calcs import Calculators
 from reference.q_codes import QCodes
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+# SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 
 # Point precisely to the data folder
-QUESTIONS_PATH = os.path.join(SCRIPT_DIR, "data", "questions.txt")
-RANDOM_QUESTIONS_PATH = os.path.join(SCRIPT_DIR, "data", "random_questions.txt")
-CONFIG_PATH = os.path.join(SCRIPT_DIR, "config", "config.json")
+QUESTIONS_PATH = SCRIPT_DIR / "data" / "questions.txt"
+RANDOM_QUESTIONS_PATH = SCRIPT_DIR / "data" / "random_questions.txt"
+CONFIG_PATH = SCRIPT_DIR / "config" / "config.json"
 
 class GUI:
     """Main application GUI for running the practice test.
