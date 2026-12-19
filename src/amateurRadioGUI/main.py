@@ -188,10 +188,6 @@ class GUI:
     def check_answer(self):
         """Evaluate the selected answer, show feedback, and save the result."""
 
-        Compares the user's selection to the stored correct answer, updates
-        score counters, writes a record to a per-run answers file, and
-        advances internal indices so the next question can be shown.
-        """
         sel = self.selected_answer.get()
         if not sel:
             messagebox.showwarning("No selection", "Please select an answer first.")
