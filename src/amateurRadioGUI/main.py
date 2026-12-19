@@ -199,7 +199,7 @@ class GUI:
         try:
             selected_index = int(sel)
         except ValueError:
-            messagebox.showwarning("Selection error", "Invalid selection.")
+            messagebox.showwarning("Selection error", "Invalid selection.") 
             return
         # print(selected_index)
         if self.french_mode:
