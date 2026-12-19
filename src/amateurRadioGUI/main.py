@@ -186,7 +186,7 @@ class GUI:
             btn.deselect()
 
     def check_answer(self):
-        """Evaluate the selected answer, show feedback, and save the result."""
+        """Evaluate the selected answer, show feedback, and save the result.
 
         sel = self.selected_answer.get()
         if not sel:
