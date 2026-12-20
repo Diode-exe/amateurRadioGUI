@@ -113,7 +113,7 @@ class GUI:
         self.references_button.pack(side="left", pady=5)
 
         self.dark_light_button = tk.Button(self.calculators_frame, text="Toggle Dark/Light Mode", command=self.toggle_dark_light_mode)
-        self.dark_light_button.pack(pady=5, side="right")
+        self.dark_light_button.pack(side="left", pady=5)
 
         self.question_label = tk.Label(self.root, text="", wraplength=400, font=("Arial", 14))
         self.question_label.pack(pady=20)
