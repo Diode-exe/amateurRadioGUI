@@ -43,6 +43,7 @@ class GUI:
         self.total_count = 0
         self.correct_answer_text = ""
         self.dark_mode = False
+        self.system_button_face = "SystemButtonFace"
         try:
             with open(CONFIG_PATH, encoding="utf-8") as f:
                 config = json.load(f)
@@ -279,17 +280,17 @@ class GUI:
         """Toggle between dark and light mode for the application."""
         if self.dark_mode:
             # Switch to light mode
-            self.root.config(bg="SystemButtonFace")
-            self.question_label.config(bg="SystemButtonFace", fg="black")
+            self.root.config(bg=self.system_button_face)
+            self.question_label.config(bg=self.system_button_face, fg="black")
             for btn in self.choice_buttons:
-                btn.config(bg="SystemButtonFace", fg="black", selectcolor="SystemButtonFace")
-            self.qa_so_far_frame.config(bg="SystemButtonFace")
-            self.answer_so_far_label.config(bg="SystemButtonFace", fg="black")
-            self.correct_so_far_label.config(bg="SystemButtonFace", fg="black")
-            self.calculators_frame.config(bg="SystemButtonFace")
-            self.calculators_button.config(bg="SystemButtonFace", fg="black")
-            self.references_button.config(bg="SystemButtonFace", fg="black")
-            self.dark_light_button.config(bg="SystemButtonFace", fg="black")
+                btn.config(bg=self.system_button_face, fg="black", selectcolor=self.system_button_face)
+            self.qa_so_far_frame.config(bg=self.system_button_face)
+            self.answer_so_far_label.config(bg=self.system_button_face, fg="black")
+            self.correct_so_far_label.config(bg=self.system_button_face, fg="black")
+            self.calculators_frame.config(bg=self.system_button_face)
+            self.calculators_button.config(bg=self.system_button_face, fg="black")
+            self.references_button.config(bg=self.system_button_face, fg="black")
+            self.dark_light_button.config(bg=self.system_button_face, fg="black")
         else:
             # Switch to dark mode
             self.root.config(bg="#2e2e2e")
