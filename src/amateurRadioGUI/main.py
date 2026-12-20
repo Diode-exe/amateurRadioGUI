@@ -265,6 +265,7 @@ class GUI:
         Bound to the root window; chooses the appropriate action depending on
         which buttons are enabled.
         """
+        event = event or None # hack to prevent pylint from complaining about an unused arg
         if self.check_answer_button['state'] == 'normal':
             self.check_answer()
         elif self.next_button['state'] == 'normal':
