@@ -293,17 +293,17 @@ class GUI:
             self.dark_light_button.config(bg=self.system_button_face, fg="black")
         else:
             # Switch to dark mode
-            self.root.config(bg="#2e2e2e")
-            self.question_label.config(bg="#2e2e2e", fg="white")
+            self.root.config(bg="#102A43")
+            self.question_label.config(bg="#163A50", fg="#EAF4F4")
             for btn in self.choice_buttons:
-                btn.config(bg="#2e2e2e", fg="white", selectcolor="#4d4d4d")
-            self.qa_so_far_frame.config(bg="#2e2e2e")
-            self.answer_so_far_label.config(bg="#2e2e2e", fg="white")
-            self.correct_so_far_label.config(bg="#2e2e2e", fg="white")
-            self.calculators_frame.config(bg="#2e2e2e")
-            self.calculators_button.config(bg="#4d4d4d", fg="white")
-            self.references_button.config(bg="#4d4d4d", fg="white")
-            self.dark_light_button.config(bg="#4d4d4d", fg="white")
+                btn.config(bg="#102A43", fg="#EAF4F4", selectcolor="#1F6F78")
+            self.qa_so_far_frame.config(bg="#163A50")
+            self.answer_so_far_label.config(bg="#163A50", fg="#EAF4F4")
+            self.correct_so_far_label.config(bg="#163A50", fg="#EAF4F4")
+            self.calculators_frame.config(bg="#102A43")
+            self.calculators_button.config(bg="#1F6F78", fg="#F4FBFB")
+            self.references_button.config(bg="#1F6F78", fg="#F4FBFB")
+            self.dark_light_button.config(bg="#1F6F78", fg="#F4FBFB")
         self.dark_mode = not self.dark_mode
 
 if __name__ == "__main__":
