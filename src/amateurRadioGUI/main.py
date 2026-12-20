@@ -229,8 +229,12 @@ class GUI:
                 f.write(f"Selected: {selected_answer_text}\n")
                 f.write(f"Correct: {correct_answer_text}\n\n")
                 f.write("-" * 40 + "\n\n")
-        except Exception as e:
-            messagebox.showerror("File Error", f"An error occurred while saving your answer: {e}")
+        except OSError as e:
+            messagebox.showerror("File Error", f"An error occurred while creating the directory: {e}")
+        except tk.TclError as e:
+            messagebox.showerror("Tkinter Error", f"An error occurred with Tkinter whi9le attempting to write to the file: {e}")
+        except UnicodeEncodeError as e:
+            messagebox.showerror("Unicode Error", f"An error occurred while writing to the file: {e}")
 
         self.total_count += 1
         self.current_question_index += 1
