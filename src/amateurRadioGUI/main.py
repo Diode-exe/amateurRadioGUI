@@ -140,7 +140,7 @@ class GUI:
         self.qa_so_far_frame = tk.Frame(self.root)
         self.qa_so_far_frame.pack(pady=10)
 
-        self.qa_so_far_var = tk.StringVar(self.qa_so_far_frame, value="Questions Answered: 0")
+        self.qa_so_far_var = tk.StringVar(self.qa_so_far_frame, value="Questions Answered: 0/100")
         self.answer_so_far_label = tk.Label(self.qa_so_far_frame, textvariable=self.qa_so_far_var, font=("Arial", 12))
         self.answer_so_far_label.pack(side="left", padx=10)
 
