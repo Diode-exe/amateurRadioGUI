@@ -128,7 +128,7 @@ class GUI:
 
         self.dark_light_button = tk.Button(self.calculators_frame, text="Toggle Dark/Light Mode", command=self.toggle_dark_light_mode)
         self.dark_light_button.pack(side="left", pady=5)
-        
+
         self.question_id_label = tk.Label(self.root, text="Question ID: ", font=("Arial", 12))
         self.question_id_label.pack(pady=5)
 
