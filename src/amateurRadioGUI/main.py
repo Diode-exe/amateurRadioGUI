@@ -291,6 +291,8 @@ class GUI:
             self.calculators_button.config(bg=self.system_button_face, fg="black")
             self.references_button.config(bg=self.system_button_face, fg="black")
             self.dark_light_button.config(bg=self.system_button_face, fg="black")
+            self.check_answer_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
+            self.next_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
         else:
             # Switch to dark mode
             self.root.config(bg="#102A43")
@@ -304,6 +306,8 @@ class GUI:
             self.calculators_button.config(bg="#1F6F78", fg="#F4FBFB")
             self.references_button.config(bg="#1F6F78", fg="#F4FBFB")
             self.dark_light_button.config(bg="#1F6F78", fg="#F4FBFB")
+            self.check_answer_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
+            self.next_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
         self.dark_mode = not self.dark_mode
 
 if __name__ == "__main__":
