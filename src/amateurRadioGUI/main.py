@@ -93,9 +93,9 @@ class GUI:
 
         self.current_question_index = 0
         self.question_id = None
-        
+
         self.id_to_name = {
-            
+
         }
 
         self.root = tk.Tk()
@@ -124,7 +124,7 @@ class GUI:
 
         self.question_label = tk.Label(self.root, text="", wraplength=400, font=("Arial", 14))
         self.question_label.pack(pady=20)
-        
+
         self.answers_frame = tk.Frame(self.root)
         self.answers_frame.pack(pady=10)
 
@@ -160,7 +160,7 @@ class GUI:
 
         self.next_button = tk.Button(self.root, text="Next Question", command=self.show_random_question)
         self.next_button.pack(pady=10)
-        
+
         self.correct_or_not_label = tk.Label(self.root, text="", font=("Arial", 12))
         self.correct_or_not_label.pack(pady=10)
 
@@ -178,7 +178,7 @@ class GUI:
         # line to derive question and answer from
         # qa_derive_from = random.choice(self.hundred_random_questions).split(";")
         qa_derive_from = self.hundred_random_questions[self.current_question_index].split(";")
-        self.question_id = qa_derive_from[self.question_id_index].strip() 
+        self.question_id = qa_derive_from[self.question_id_index].strip()
         # print(f"DEBUG: qa_derive_from = {qa_derive_from}")  # Debug print to check the structure of the question data
         question = qa_derive_from[self.question_index].strip()
         # print(f"DEBUG: question = {question}")  # Debug print to check the extracted question
