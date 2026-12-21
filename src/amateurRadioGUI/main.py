@@ -296,6 +296,7 @@ class GUI:
             self.dark_light_button.config(bg=self.system_button_face, fg="black")
             self.check_answer_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
             self.next_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
+            self.answers_frame.config(bg=self.system_button_face)
         else:
             # Switch to dark mode
             self.root.config(bg="#102A43")
@@ -311,6 +312,7 @@ class GUI:
             self.dark_light_button.config(bg="#1F6F78", fg="#F4FBFB")
             self.check_answer_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
             self.next_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
+            self.answers_frame.config(bg="#102A43")
         self.dark_mode = not self.dark_mode
 
 if __name__ == "__main__":
