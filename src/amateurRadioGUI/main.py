@@ -203,7 +203,7 @@ class GUI:
 
         self.question_label.config(text=question)
         # shuffle the answers but keep the correct answer text for checking
-        self.question_id_label.config(text=f"Question ID: {self.question_id}")
+        self.question_id_label.config(text=f"Question ID: {self.question_id}, Category: {self.id_to_category.get(self.question_id[:5], 'Unknown')}")
         shuffled = four_answers.copy()
         # for shuffle in shuffled:
         #     print(f"DEBUG: shuffle = {shuffle}")
