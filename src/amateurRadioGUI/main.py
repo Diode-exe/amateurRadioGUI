@@ -43,6 +43,7 @@ class GUI:
         self.total_count = 0
         self.correct_answer_text = ""
         self.dark_mode = False
+        self.system_button_face = "SystemButtonFace"
         try:
             with open(CONFIG_PATH, encoding="utf-8") as f:
                 config = json.load(f)
@@ -109,20 +110,23 @@ class GUI:
         self.root.bind("4", lambda e: self.choice_buttons[3].invoke())
 
         self.calculators_frame = tk.Frame(self.root)
-        self.calculators_frame.pack(pady=10)
+        self.calculators_frame.pack(pady=10, fill="x")
 
         # self.calculators = Calculators(self)
         self.calculators_button = tk.Button(self.calculators_frame, text="Open Calculators", command=self.open_calculators)
-        self.calculators_button.pack()
+        self.calculators_button.pack(side="left", pady=5)
 
         self.references_button = tk.Button(self.calculators_frame, text="Q-code References", command=self.open_references)
-        self.references_button.pack(pady=5)
+        self.references_button.pack(side="left", pady=5)
 
         self.dark_light_button = tk.Button(self.calculators_frame, text="Toggle Dark/Light Mode", command=self.toggle_dark_light_mode)
-        self.dark_light_button.pack(pady=5, side="right")
+        self.dark_light_button.pack(side="left", pady=5)
 
         self.question_label = tk.Label(self.root, text="", wraplength=400, font=("Arial", 14))
         self.question_label.pack(pady=20)
+        
+        self.answers_frame = tk.Frame(self.root)
+        self.answers_frame.pack(pady=10)
 
         self.selected_answer = tk.StringVar()
         self.selected_answer.set("")
@@ -130,12 +134,12 @@ class GUI:
         if not self.french_mode:
             # english mode
             for i in range(4):
-                btn = tk.Radiobutton(self.root, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
+                btn = tk.Radiobutton(self.answers_frame, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
                 btn.pack(anchor="w")
                 self.choice_buttons.append(btn)
         else:
             for i in range(8, 12):
-                btn = tk.Radiobutton(self.root, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
+                btn = tk.Radiobutton(self.answers_frame, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
                 btn.pack(anchor="w")
                 self.choice_buttons.append(btn)
         self.choice_buttons[0].config(state="normal")
@@ -143,7 +147,7 @@ class GUI:
         self.qa_so_far_frame = tk.Frame(self.root)
         self.qa_so_far_frame.pack(pady=10)
 
-        self.qa_so_far_var = tk.StringVar(self.qa_so_far_frame, value="Questions Answered: 0")
+        self.qa_so_far_var = tk.StringVar(self.qa_so_far_frame, value="Questions Answered: 0/100")
         self.answer_so_far_label = tk.Label(self.qa_so_far_frame, textvariable=self.qa_so_far_var, font=("Arial", 12))
         self.answer_so_far_label.pack(side="left", padx=10)
 
@@ -156,6 +160,9 @@ class GUI:
 
         self.next_button = tk.Button(self.root, text="Next Question", command=self.show_random_question)
         self.next_button.pack(pady=10)
+        
+        self.correct_or_not_label = tk.Label(self.root, text="", font=("Arial", 12))
+        self.correct_or_not_label.pack(pady=10)
 
         self.show_random_question()
 
@@ -197,6 +204,7 @@ class GUI:
             # print(i)
             btn.config(text=shuffled[i])
             btn.deselect()
+        self.correct_or_not_label.config(text="")
 
     def check_answer(self):
         """Evaluate the selected answer, show feedback, and save the result.
@@ -221,12 +229,14 @@ class GUI:
         correct_answer_text = self.correct_answer_text.strip()
 
         if selected_answer_text == correct_answer_text:
-            messagebox.showinfo("Result", "Correct!")
+            # messagebox.showinfo("Result", "Correct!")
+            self.correct_or_not_label.config(text="Correct!")
             self.correct_count += 1
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
         else:
-            messagebox.showinfo("Result", f"Wrong! The correct answer was: {correct_answer_text}")
+            # messagebox.showinfo("Result", f"Wrong! The correct answer was: {correct_answer_text}")
+            self.correct_or_not_label.config(text=f"Wrong! The correct answer was: {correct_answer_text}")
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
 
@@ -238,8 +248,12 @@ class GUI:
                 f.write(f"Selected: {selected_answer_text}\n")
                 f.write(f"Correct: {correct_answer_text}\n\n")
                 f.write("-" * 40 + "\n\n")
-        except Exception as e:
-            messagebox.showerror("File Error", f"An error occurred while saving your answer: {e}")
+        except OSError as e:
+            messagebox.showerror("File Error", f"An error occurred while creating the directory: {e}")
+        except tk.TclError as e:
+            messagebox.showerror("Tkinter Error", f"An error occurred with Tkinter whi9le attempting to write to the file: {e}")
+        except UnicodeEncodeError as e:
+            messagebox.showerror("Unicode Error", f"An error occurred while writing to the file: {e}")
 
         self.total_count += 1
         self.current_question_index += 1
@@ -253,11 +267,11 @@ class GUI:
 
     def open_calculators(self):
         """Open the calculators window (delegates to `Calculators`)."""
-        calcu = Calculators(self)
+        Calculators(self)
 
     def open_references(self):
         """Open the Q-code reference window (delegates to `QCodes`)."""
-        q_codes_ref = QCodes(self)
+        QCodes(self)
 
     def closer(self):
         """Prompt the user for confirmation and close the application."""
@@ -270,6 +284,7 @@ class GUI:
         Bound to the root window; chooses the appropriate action depending on
         which buttons are enabled.
         """
+        event = event or None # hack to prevent pylint from complaining about an unused arg
         if self.check_answer_button['state'] == 'normal':
             self.check_answer()
         elif self.next_button['state'] == 'normal':
@@ -283,30 +298,36 @@ class GUI:
         """Toggle between dark and light mode for the application."""
         if self.dark_mode:
             # Switch to light mode
-            self.root.config(bg="SystemButtonFace")
-            self.question_label.config(bg="SystemButtonFace", fg="black")
+            self.root.config(bg=self.system_button_face)
+            self.question_label.config(bg=self.system_button_face, fg="black")
             for btn in self.choice_buttons:
-                btn.config(bg="SystemButtonFace", fg="black", selectcolor="SystemButtonFace")
-            self.qa_so_far_frame.config(bg="SystemButtonFace")
-            self.answer_so_far_label.config(bg="SystemButtonFace", fg="black")
-            self.correct_so_far_label.config(bg="SystemButtonFace", fg="black")
-            self.calculators_frame.config(bg="SystemButtonFace")
-            self.calculators_button.config(bg="SystemButtonFace", fg="black")
-            self.references_button.config(bg="SystemButtonFace", fg="black")
-            self.dark_light_button.config(bg="SystemButtonFace", fg="black")
+                btn.config(bg=self.system_button_face, fg="black", selectcolor=self.system_button_face)
+            self.qa_so_far_frame.config(bg=self.system_button_face)
+            self.answer_so_far_label.config(bg=self.system_button_face, fg="black")
+            self.correct_so_far_label.config(bg=self.system_button_face, fg="black")
+            self.calculators_frame.config(bg=self.system_button_face)
+            self.calculators_button.config(bg=self.system_button_face, fg="black")
+            self.references_button.config(bg=self.system_button_face, fg="black")
+            self.dark_light_button.config(bg=self.system_button_face, fg="black")
+            self.check_answer_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
+            self.next_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
+            self.answers_frame.config(bg=self.system_button_face)
         else:
             # Switch to dark mode
-            self.root.config(bg="#2e2e2e")
-            self.question_label.config(bg="#2e2e2e", fg="white")
+            self.root.config(bg="#102A43")
+            self.question_label.config(bg="#163A50", fg="#EAF4F4")
             for btn in self.choice_buttons:
-                btn.config(bg="#2e2e2e", fg="white", selectcolor="#4d4d4d")
-            self.qa_so_far_frame.config(bg="#2e2e2e")
-            self.answer_so_far_label.config(bg="#2e2e2e", fg="white")
-            self.correct_so_far_label.config(bg="#2e2e2e", fg="white")
-            self.calculators_frame.config(bg="#2e2e2e")
-            self.calculators_button.config(bg="#4d4d4d", fg="white")
-            self.references_button.config(bg="#4d4d4d", fg="white")
-            self.dark_light_button.config(bg="#4d4d4d", fg="white")
+                btn.config(bg="#102A43", fg="#EAF4F4", selectcolor="#1F6F78")
+            self.qa_so_far_frame.config(bg="#163A50")
+            self.answer_so_far_label.config(bg="#163A50", fg="#EAF4F4")
+            self.correct_so_far_label.config(bg="#163A50", fg="#EAF4F4")
+            self.calculators_frame.config(bg="#102A43")
+            self.calculators_button.config(bg="#1F6F78", fg="#F4FBFB")
+            self.references_button.config(bg="#1F6F78", fg="#F4FBFB")
+            self.dark_light_button.config(bg="#1F6F78", fg="#F4FBFB")
+            self.check_answer_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
+            self.next_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
+            self.answers_frame.config(bg="#102A43")
         self.dark_mode = not self.dark_mode
 
 if __name__ == "__main__":
