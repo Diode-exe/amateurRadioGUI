@@ -94,8 +94,15 @@ class GUI:
         self.current_question_index = 0
         self.question_id = None
 
-        self.id_to_name = {
-
+        self.id_to_category = {
+            "B-001": "Regulations and Policies",
+            "B-002": "Operating and Procedures",
+            "B-003": "Station Assembly, Practice and Safety",
+            "B-004": "Circuit Components",
+            "B-005": "Basic Electronics and Theory",
+            "B-006": "Feedlines and Antenna Systems",
+            "B-007": "Radio Wave Propagation",
+            "B-008": "Interference and Suppression"
         }
 
         self.root = tk.Tk()
