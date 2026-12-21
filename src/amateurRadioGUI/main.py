@@ -107,7 +107,7 @@ class GUI:
 
         # self.calculators = Calculators(self)
         self.calculators_button = tk.Button(self.calculators_frame, text="Open Calculators", command=self.open_calculators)
-        self.calculators_button.pack(side="left")
+        self.calculators_button.pack(side="left", pady=5)
 
         self.references_button = tk.Button(self.calculators_frame, text="Q-code References", command=self.open_references)
         self.references_button.pack(side="left", pady=5)
