@@ -121,6 +121,9 @@ class GUI:
 
         self.dark_light_button = tk.Button(self.calculators_frame, text="Toggle Dark/Light Mode", command=self.toggle_dark_light_mode)
         self.dark_light_button.pack(side="left", pady=5)
+        
+        self.question_id_label = tk.Label(self.root, text="Question ID: ", font=("Arial", 12))
+        self.question_id_label.pack(pady=5)
 
         self.question_label = tk.Label(self.root, text="", wraplength=400, font=("Arial", 14))
         self.question_label.pack(pady=20)
@@ -193,6 +196,7 @@ class GUI:
 
         self.question_label.config(text=question)
         # shuffle the answers but keep the correct answer text for checking
+        self.question_id_label.config(text=f"Question ID: {self.question_id}")
         shuffled = four_answers.copy()
         # for shuffle in shuffled:
         #     print(f"DEBUG: shuffle = {shuffle}")
