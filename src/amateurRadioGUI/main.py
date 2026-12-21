@@ -153,6 +153,9 @@ class GUI:
 
         self.next_button = tk.Button(self.root, text="Next Question", command=self.show_random_question)
         self.next_button.pack(pady=10)
+        
+        self.correct_or_not_label = tk.Label(self.root, text="", font=("Arial", 12))
+        self.correct_or_not_label.pack(pady=10)
 
         self.show_random_question()
 
@@ -193,6 +196,7 @@ class GUI:
             # print(i)
             btn.config(text=shuffled[i])
             btn.deselect()
+        self.correct_or_not_label.config(text="")
 
     def check_answer(self):
         """Evaluate the selected answer, show feedback, and save the result.
@@ -217,12 +221,14 @@ class GUI:
         correct_answer_text = self.correct_answer_text.strip()
 
         if selected_answer_text == correct_answer_text:
-            messagebox.showinfo("Result", "Correct!")
+            # messagebox.showinfo("Result", "Correct!")
+            self.correct_or_not_label.config(text="Correct!")
             self.correct_count += 1
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
         else:
-            messagebox.showinfo("Result", f"Wrong! The correct answer was: {correct_answer_text}")
+            # messagebox.showinfo("Result", f"Wrong! The correct answer was: {correct_answer_text}")
+            self.correct_or_not_label.config(text=f"Wrong! The correct answer was: {correct_answer_text}")
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
 
