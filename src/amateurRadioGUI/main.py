@@ -311,6 +311,7 @@ class GUI:
         if self.dark_mode:
             # Switch to light mode
             self.root.config(bg=self.system_button_face)
+            self.question_id_label.config(bg=self.system_button_face, fg="black")
             self.question_label.config(bg=self.system_button_face, fg="black")
             for btn in self.choice_buttons:
                 btn.config(bg=self.system_button_face, fg="black", selectcolor=self.system_button_face)
@@ -323,10 +324,12 @@ class GUI:
             self.dark_light_button.config(bg=self.system_button_face, fg="black")
             self.check_answer_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
             self.next_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
+            self.correct_or_not_label.config(bg=self.system_button_face, fg="black")
             self.answers_frame.config(bg=self.system_button_face)
         else:
             # Switch to dark mode
             self.root.config(bg="#102A43")
+            self.question_id_label.config(bg="#163A50", fg="#EAF4F4")
             self.question_label.config(bg="#163A50", fg="#EAF4F4")
             for btn in self.choice_buttons:
                 btn.config(bg="#102A43", fg="#EAF4F4", selectcolor="#1F6F78")
@@ -339,6 +342,7 @@ class GUI:
             self.dark_light_button.config(bg="#1F6F78", fg="#F4FBFB")
             self.check_answer_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
             self.next_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
+            self.correct_or_not_label.config(bg="#102A43", fg="#EAF4F4")
             self.answers_frame.config(bg="#102A43")
         self.dark_mode = not self.dark_mode
 
