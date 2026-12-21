@@ -117,6 +117,9 @@ class GUI:
 
         self.question_label = tk.Label(self.root, text="", wraplength=400, font=("Arial", 14))
         self.question_label.pack(pady=20)
+        
+        self.answers_frame = tk.Frame(self.root)
+        self.answers_frame.pack(pady=10)
 
         self.selected_answer = tk.StringVar()
         self.selected_answer.set("")
@@ -124,13 +127,12 @@ class GUI:
         if not self.french_mode:
             # english mode
             for i in range(4):
-                btn = tk.Radiobutton(self.root, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
-                btn.pack()
-                btn.pack(side="left")
+                btn = tk.Radiobutton(self.answers_frame, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
+                btn.pack(anchor="w")
                 self.choice_buttons.append(btn)
         else:
             for i in range(8, 12):
-                btn = tk.Radiobutton(self.root, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
+                btn = tk.Radiobutton(self.answers_frame, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
                 btn.pack(anchor="w")
                 self.choice_buttons.append(btn)
         self.choice_buttons[0].config(state="normal")
