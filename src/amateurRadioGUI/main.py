@@ -125,7 +125,7 @@ class GUI:
             # english mode
             for i in range(4):
                 btn = tk.Radiobutton(self.root, text="", variable=self.selected_answer, value=str(i), font=("Arial", 12))
-                btn.pack(anchor="w")
+                btn.pack()
                 self.choice_buttons.append(btn)
         else:
             for i in range(8, 12):
