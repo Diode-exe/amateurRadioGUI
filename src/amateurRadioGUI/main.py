@@ -168,6 +168,8 @@ class GUI:
         """
         self.check_answer_button.config(state="normal")
         self.next_button.config(state="disabled")
+        for btn in self.choice_buttons:
+            btn.config(state="normal")
         # line to derive question and answer from
         # qa_derive_from = random.choice(self.hundred_random_questions).split(";")
         qa_derive_from = self.hundred_random_questions[self.current_question_index].split(";")
@@ -219,6 +221,9 @@ class GUI:
             selected_index -= 8 # french mode buttons are index 8-11 in the questions and we grab directly from the questions, but because they go into the list as 0-3, we subtract 8
         selected_answer_text = self.choice_buttons[selected_index].cget("text").strip()
         correct_answer_text = self.correct_answer_text.strip()
+        
+        for btn in self.choice_buttons:
+            btn.config(state="disabled")
 
         if selected_answer_text == correct_answer_text:
             # messagebox.showinfo("Result", "Correct!")
