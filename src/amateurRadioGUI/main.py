@@ -72,7 +72,7 @@ class GUI:
         except FileNotFoundError:
             if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
                                  "Would you like the program to download it?\n"):
-                if messagebox.askyesnocancel("Download Questions", "Would you like basic or advanced questions?\n"
+                if messagebox.askyesno("Download Questions", "Would you like basic or advanced questions?\n"
                                              "Yes for basic, No for advanced."):
                     url = "https://apc-cap.ic.gc.ca/datafiles/amat_basic_quest.zip"
                 else:
