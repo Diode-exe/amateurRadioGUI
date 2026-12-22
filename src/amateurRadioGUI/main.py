@@ -11,6 +11,7 @@ from tkinter import messagebox
 import random
 import datetime
 import pathlib
+import sys
 
 from utils.network_utils import NetworkUtils
 from calculators.calcs import Calculators
@@ -81,6 +82,10 @@ class GUI:
                 network_utils.download_questions(url)
                 with open(QUESTIONS_PATH, encoding="utf-8") as f:
                     questions = [l for l in f.readlines() if l.strip()]
+            else:
+                messagebox.showerror("File Not Found", "The questions.txt file was not found and download was declined. Exiting now.")
+                sys.exit()
+                return
 
         self.hundred_random_questions = random.sample(questions, 100)
 
