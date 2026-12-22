@@ -1,4 +1,5 @@
 import os
+import sys
 import requests
 import zipfile
 
@@ -20,6 +21,7 @@ class NetworkUtils:
             self.unzip_questions()
         except requests.RequestException as e:
             print(f"Error downloading questions: {e}")
+            sys.exit()
 
     def unzip_questions(self):
         try:
