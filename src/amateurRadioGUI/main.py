@@ -11,6 +11,7 @@ from tkinter import messagebox
 import random
 import datetime
 import pathlib
+import sys
 
 from utils.network_utils import NetworkUtils
 from calculators.calcs import Calculators
@@ -73,7 +74,7 @@ class GUI:
         except FileNotFoundError:
             if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
                                  "Would you like the program to download it?\n"):
-                if messagebox.askyesnocancel("Download Questions", "Would you like basic or advanced questions?\n"
+                if messagebox.askyesno("Download Questions", "Would you like basic or advanced questions?\n"
                                              "Yes for basic, No for advanced."):
                     url = "https://apc-cap.ic.gc.ca/datafiles/amat_basic_quest.zip"
                 else:
@@ -83,6 +84,10 @@ class GUI:
                 network_utils.download_questions(url)
                 with open(QUESTIONS_PATH, encoding="utf-8") as f:
                     questions = [l for l in f.readlines() if l.strip()]
+            else:
+                messagebox.showerror("File Not Found", "The questions.txt file was not found and download was declined. Exiting now.")
+                sys.exit()
+                return
 
         self.hundred_random_questions = random.sample(questions, 100)
 
@@ -185,6 +190,9 @@ class GUI:
         """
         self.check_answer_button.config(state="normal")
         self.next_button.config(state="disabled")
+        for btn in self.choice_buttons:
+            btn.config(state="normal")
+        self.correct_or_not_label.config(fg="black")
         # line to derive question and answer from
         # qa_derive_from = random.choice(self.hundred_random_questions).split(";")
         qa_derive_from = self.hundred_random_questions[self.current_question_index].split(";")
@@ -238,16 +246,21 @@ class GUI:
             selected_index -= 8 # french mode buttons are index 8-11 in the questions and we grab directly from the questions, but because they go into the list as 0-3, we subtract 8
         selected_answer_text = self.choice_buttons[selected_index].cget("text").strip()
         correct_answer_text = self.correct_answer_text.strip()
+        
+        for btn in self.choice_buttons:
+            btn.config(state="disabled")
 
         if selected_answer_text == correct_answer_text:
             # messagebox.showinfo("Result", "Correct!")
             self.correct_or_not_label.config(text="Correct!")
+            self.correct_or_not_label.config(fg="green")
             self.correct_count += 1
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
         else:
             # messagebox.showinfo("Result", f"Wrong! The correct answer was: {correct_answer_text}")
             self.correct_or_not_label.config(text=f"Wrong! The correct answer was: {correct_answer_text}")
+            self.correct_or_not_label.config(fg="red")
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
 
@@ -263,7 +276,7 @@ class GUI:
         except OSError as e:
             messagebox.showerror("File Error", f"An error occurred while creating the directory: {e}")
         except tk.TclError as e:
-            messagebox.showerror("Tkinter Error", f"An error occurred with Tkinter whi9le attempting to write to the file: {e}")
+            messagebox.showerror("Tkinter Error", f"An error occurred with Tkinter while attempting to write to the file: {e}")
         except UnicodeEncodeError as e:
             messagebox.showerror("Unicode Error", f"An error occurred while writing to the file: {e}")
 
