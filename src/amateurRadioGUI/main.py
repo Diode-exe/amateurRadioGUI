@@ -252,7 +252,7 @@ class GUI:
         except OSError as e:
             messagebox.showerror("File Error", f"An error occurred while creating the directory: {e}")
         except tk.TclError as e:
-            messagebox.showerror("Tkinter Error", f"An error occurred with Tkinter whi9le attempting to write to the file: {e}")
+            messagebox.showerror("Tkinter Error", f"An error occurred with Tkinter while attempting to write to the file: {e}")
         except UnicodeEncodeError as e:
             messagebox.showerror("Unicode Error", f"An error occurred while writing to the file: {e}")
 
