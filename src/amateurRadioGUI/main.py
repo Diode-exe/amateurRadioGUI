@@ -17,13 +17,13 @@ from utils.network_utils import NetworkUtils
 from calculators.calcs import Calculators
 from reference.q_codes import QCodes
 
-# SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+# script_dir = os.path.dirname(os.path.abspath(__file__))
+script_dir = pathlib.Path(__file__).resolve().parent
 
 # Point precisely to the data folder
-QUESTIONS_PATH = SCRIPT_DIR / "data" / "questions.txt"
-RANDOM_QUESTIONS_PATH = SCRIPT_DIR / "data" / "random_questions.txt"
-CONFIG_PATH = SCRIPT_DIR / "config" / "config.json"
+questions_path = script_dir / "data" / "questions.txt"
+RANDOM_questions_path = script_dir / "data" / "random_questions.txt"
+CONFIG_PATH = script_dir / "config" / "config.json"
 
 class GUI:
     """Main application GUI for running the practice test.
@@ -69,7 +69,7 @@ class GUI:
         self.question_id_index = 0
 
         try:
-            with open(QUESTIONS_PATH, encoding="utf-8") as f:
+            with open(questions_path, encoding="utf-8") as f:
                 questions = [l for l in f.readlines() if l.strip()]
         except FileNotFoundError:
             if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
@@ -82,16 +82,15 @@ class GUI:
 
                 network_utils = NetworkUtils()
                 network_utils.download_questions(url)
-                with open(QUESTIONS_PATH, encoding="utf-8") as f:
+                with open(questions_path, encoding="utf-8") as f:
                     questions = [l for l in f.readlines() if l.strip()]
             else:
                 messagebox.showerror("File Not Found", "The questions.txt file was not found and download was declined. Exiting now.")
                 sys.exit()
-                return
 
         self.hundred_random_questions = random.sample(questions, 100)
 
-        with open(RANDOM_QUESTIONS_PATH, "w", encoding="utf-8") as f:
+        with open(RANDOM_questions_path, "w", encoding="utf-8") as f:
             f.writelines(self.hundred_random_questions)
 
         self.timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -246,7 +245,7 @@ class GUI:
             selected_index -= 8 # french mode buttons are index 8-11 in the questions and we grab directly from the questions, but because they go into the list as 0-3, we subtract 8
         selected_answer_text = self.choice_buttons[selected_index].cget("text").strip()
         correct_answer_text = self.correct_answer_text.strip()
-        
+
         for btn in self.choice_buttons:
             btn.config(state="disabled")
 
@@ -265,8 +264,8 @@ class GUI:
             self.next_button.config(state="normal")
 
         try:
-            os.makedirs(os.path.join(SCRIPT_DIR, "data", "user_answers"), exist_ok=True)
-            with open(os.path.join(SCRIPT_DIR, "data", "user_answers", f"user_answers_{self.timestamp}.txt"), "a", encoding="utf-8") as f:
+            os.makedirs(os.path.join(script_dir, "data", "user_answers"), exist_ok=True)
+            with open(os.path.join(script_dir, "data", "user_answers", f"user_answers_{self.timestamp}.txt"), "a", encoding="utf-8") as f:
                 f.write(f"Question ID: {self.question_id}\n")
                 f.write(f"Category: {self.id_to_category.get(self.question_id[:5], 'Unknown')}\n")
                 f.write(f"Q: {self.question_label.cget('text')}\n")
