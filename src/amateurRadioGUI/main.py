@@ -175,6 +175,7 @@ class GUI:
         self.next_button.config(state="disabled")
         for btn in self.choice_buttons:
             btn.config(state="normal")
+        self.correct_or_not_label.config(fg="black")
         # line to derive question and answer from
         # qa_derive_from = random.choice(self.hundred_random_questions).split(";")
         qa_derive_from = self.hundred_random_questions[self.current_question_index].split(";")
@@ -233,12 +234,14 @@ class GUI:
         if selected_answer_text == correct_answer_text:
             # messagebox.showinfo("Result", "Correct!")
             self.correct_or_not_label.config(text="Correct!")
+            self.correct_or_not_label.config(fg="green")
             self.correct_count += 1
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
         else:
             # messagebox.showinfo("Result", f"Wrong! The correct answer was: {correct_answer_text}")
             self.correct_or_not_label.config(text=f"Wrong! The correct answer was: {correct_answer_text}")
+            self.correct_or_not_label.config(fg="red")
             self.check_answer_button.config(state="disabled")
             self.next_button.config(state="normal")
 
