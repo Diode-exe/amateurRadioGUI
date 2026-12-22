@@ -247,8 +247,6 @@ class GUI:
         try:
             os.makedirs(os.path.join(script_dir, "data", "user_answers"), exist_ok=True)
             with open(os.path.join(script_dir, "data", "user_answers", f"user_answers_{self.timestamp}.txt"), "a", encoding="utf-8") as f:
-                f.write(f"Question ID: {self.question_id}\n")
-                f.write(f"Category: {self.id_to_category.get(self.question_id[:5], 'Unknown')}\n")
                 f.write(f"Q: {self.question_label.cget('text')}\n")
                 f.write(f"Selected: {selected_answer_text}\n")
                 f.write(f"Correct: {correct_answer_text}\n\n")
