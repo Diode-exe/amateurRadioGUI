@@ -73,9 +73,13 @@ class GUI:
         questions_generator = QuestionsGenerator()
         questions_generator.generate_questions()
         self.hundred_random_questions = questions_generator.hundred_random_questions
+
         self.correct_count = 0
         self.total_count = 0
-        self.current_question_index = 0
+        self.question_id_index = 0
+        self.question_index = 0
+        self.correct_answer_index = 0
+
         self.correct_answer_text = ""
         self.dark_mode = False
         self.system_button_face = "SystemButtonFace"
