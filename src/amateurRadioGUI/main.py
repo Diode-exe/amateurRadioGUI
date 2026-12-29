@@ -55,7 +55,6 @@ class QuestionsGenerator:
         with open(RANDOM_questions_path, "w", encoding="utf-8") as f:
             f.writelines(self.hundred_random_questions)
 
-
 class GUI:
     """Main application GUI for running the practice test.
 
@@ -71,8 +70,12 @@ class GUI:
         Raises:
             FileNotFoundError: if the questions data file cannot be found.
         """
+        questions_generator = QuestionsGenerator()
+        questions_generator.generate_questions()
+        self.hundred_random_questions = questions_generator.hundred_random_questions
         self.correct_count = 0
         self.total_count = 0
+        self.current_question_index = 0
         self.correct_answer_text = ""
         self.dark_mode = False
         self.system_button_face = "SystemButtonFace"
