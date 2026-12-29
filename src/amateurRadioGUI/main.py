@@ -25,6 +25,50 @@ questions_path = script_dir / "data" / "questions.txt"
 RANDOM_questions_path = script_dir / "data" / "random_questions.txt"
 CONFIG_PATH = script_dir / "config" / "config.json"
 
+class Questions:
+    def __init__(self):
+        if not self.french_mode:
+                # english mode
+                self.question_index = 1
+                self.correct_answer_index = 2
+                self.four_answers_start_index = 2
+                self.four_answers_end_index = 5
+            else:
+                self.question_index = 6
+                self.correct_answer_index = 7
+                self.four_answers_start_index = 7
+                self.four_answers_end_index = 11
+                # correct_answer = qa_derive_from[2].strip()
+                # four_answers = qa_derive_from[2:6]
+
+        self.question_id_index = 0
+    def generate_questions(self):
+        try:
+            with open(questions_path, encoding="utf-8") as f:
+                questions = [l for l in f.readlines() if l.strip()][1:] # 1: skips the header, python arrays start at 0
+        except FileNotFoundError:
+            if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
+                                    "Would you like the program to download it?\n"):
+                if messagebox.askyesno("Download Questions", "Would you like basic or advanced questions?\n"
+                                                "Yes for basic, No for advanced."):
+                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_basic_quest.zip"
+                else:
+                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_adv_quest.zip"
+
+                network_utils = NetworkUtils()
+                network_utils.download_questions(url)
+                with open(questions_path, encoding="utf-8") as f:
+                    questions = [l for l in f.readlines() if l.strip()]
+            else:
+                messagebox.showerror("File Not Found", "The questions.txt file was not found and download was declined. Exiting now.")
+                sys.exit()
+
+        self.hundred_random_questions = random.sample(questions, 100)
+
+        with open(RANDOM_questions_path, "w", encoding="utf-8") as f:
+            f.writelines(self.hundred_random_questions)
+
+
 class GUI:
     """Main application GUI for running the practice test.
 
@@ -51,47 +95,6 @@ class GUI:
                 self.french_mode = config.get("french_mode", False)
         except FileNotFoundError:
             self.french_mode = False
-
-        if not self.french_mode:
-            # english mode
-            self.question_index = 1
-            self.correct_answer_index = 2
-            self.four_answers_start_index = 2
-            self.four_answers_end_index = 5
-        else:
-            self.question_index = 6
-            self.correct_answer_index = 7
-            self.four_answers_start_index = 7
-            self.four_answers_end_index = 11
-            # correct_answer = qa_derive_from[2].strip()
-            # four_answers = qa_derive_from[2:6]
-
-        self.question_id_index = 0
-
-        try:
-            with open(questions_path, encoding="utf-8") as f:
-                questions = [l for l in f.readlines() if l.strip()][1:] # 1: skips the header, python arrays start at 0
-        except FileNotFoundError:
-            if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
-                                 "Would you like the program to download it?\n"):
-                if messagebox.askyesno("Download Questions", "Would you like basic or advanced questions?\n"
-                                             "Yes for basic, No for advanced."):
-                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_basic_quest.zip"
-                else:
-                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_adv_quest.zip"
-
-                network_utils = NetworkUtils()
-                network_utils.download_questions(url)
-                with open(questions_path, encoding="utf-8") as f:
-                    questions = [l for l in f.readlines() if l.strip()]
-            else:
-                messagebox.showerror("File Not Found", "The questions.txt file was not found and download was declined. Exiting now.")
-                sys.exit()
-
-        self.hundred_random_questions = random.sample(questions, 100)
-
-        with open(RANDOM_questions_path, "w", encoding="utf-8") as f:
-            f.writelines(self.hundred_random_questions)
 
         self.timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 
