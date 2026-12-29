@@ -89,7 +89,7 @@ class GUI:
                 self.french_mode = config.get("french_mode", False)
         except FileNotFoundError:
             self.french_mode = False
-            
+
         if not self.french_mode:
             # english mode
             self.question_index = 1
@@ -103,7 +103,6 @@ class GUI:
             self.four_answers_end_index = 11
             # correct_answer = qa_derive_from[2].strip()
             # four_answers = qa_derive_from[2:6]
-
 
         self.timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 
