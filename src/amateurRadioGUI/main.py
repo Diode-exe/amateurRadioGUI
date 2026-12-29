@@ -27,6 +27,13 @@ CONFIG_PATH = script_dir / "config" / "config.json"
 
 class Questions:
     def __init__(self):
+        try:
+            with open(CONFIG_PATH, encoding="utf-8") as f:
+                config = json.load(f)
+                self.french_mode = config.get("french_mode", False)
+        except FileNotFoundError:
+            self.french_mode = False
+
         if not self.french_mode:
             # english mode
             self.question_index = 1
