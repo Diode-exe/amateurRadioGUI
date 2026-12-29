@@ -33,13 +33,13 @@ class Questions:
                 self.correct_answer_index = 2
                 self.four_answers_start_index = 2
                 self.four_answers_end_index = 5
-            else:
-                self.question_index = 6
-                self.correct_answer_index = 7
-                self.four_answers_start_index = 7
-                self.four_answers_end_index = 11
-                # correct_answer = qa_derive_from[2].strip()
-                # four_answers = qa_derive_from[2:6]
+        else:
+            self.question_index = 6
+            self.correct_answer_index = 7
+            self.four_answers_start_index = 7
+            self.four_answers_end_index = 11
+            # correct_answer = qa_derive_from[2].strip()
+            # four_answers = qa_derive_from[2:6]
 
         self.question_id_index = 0
     def generate_questions(self):
