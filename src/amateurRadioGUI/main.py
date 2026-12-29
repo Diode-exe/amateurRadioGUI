@@ -25,6 +25,36 @@ questions_path = script_dir / "data" / "questions.txt"
 RANDOM_questions_path = script_dir / "data" / "random_questions.txt"
 CONFIG_PATH = script_dir / "config" / "config.json"
 
+class QuestionsGenerator:
+    def __init__(self):
+        self.hundred_random_questions = []
+
+    def generate_questions(self):
+        try:
+            with open(questions_path, encoding="utf-8") as f:
+                questions = [l for l in f.readlines() if l.strip()][1:] # 1: skips the header, python arrays start at 0
+        except FileNotFoundError:
+            if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
+                                    "Would you like the program to download it?\n"):
+                if messagebox.askyesno("Download Questions", "Would you like basic or advanced questions?\n"
+                                                "Yes for basic, No for advanced."):
+                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_basic_quest.zip"
+                else:
+                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_adv_quest.zip"
+
+                network_utils = NetworkUtils()
+                network_utils.download_questions(url)
+                with open(questions_path, encoding="utf-8") as f:
+                    questions = [l for l in f.readlines() if l.strip()]
+            else:
+                messagebox.showerror("File Not Found", "The questions.txt file was not found and download was declined. Exiting now.")
+                sys.exit()
+
+        self.hundred_random_questions = random.sample(questions, 100)
+
+        with open(RANDOM_questions_path, "w", encoding="utf-8") as f:
+            f.writelines(self.hundred_random_questions)
+
 class GUI:
     """Main application GUI for running the practice test.
 
@@ -40,8 +70,16 @@ class GUI:
         Raises:
             FileNotFoundError: if the questions data file cannot be found.
         """
+        questions_generator = QuestionsGenerator()
+        questions_generator.generate_questions()
+        self.hundred_random_questions = questions_generator.hundred_random_questions
+
         self.correct_count = 0
         self.total_count = 0
+        self.question_id_index = 0
+        self.question_index = 0
+        self.correct_answer_index = 0
+
         self.correct_answer_text = ""
         self.dark_mode = False
         self.system_button_face = "SystemButtonFace"
@@ -66,34 +104,21 @@ class GUI:
             # correct_answer = qa_derive_from[2].strip()
             # four_answers = qa_derive_from[2:6]
 
-        try:
-            with open(questions_path, encoding="utf-8") as f:
-                questions = [l for l in f.readlines() if l.strip()]
-        except FileNotFoundError:
-            if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
-                                 "Would you like the program to download it?\n"):
-                if messagebox.askyesno("Download Questions", "Would you like basic or advanced questions?\n"
-                                             "Yes for basic, No for advanced."):
-                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_basic_quest.zip"
-                else:
-                    url = "https://apc-cap.ic.gc.ca/datafiles/amat_adv_quest.zip"
-
-                network_utils = NetworkUtils()
-                network_utils.download_questions(url)
-                with open(questions_path, encoding="utf-8") as f:
-                    questions = [l for l in f.readlines() if l.strip()]
-            else:
-                messagebox.showerror("File Not Found", "The questions.txt file was not found and download was declined. Exiting now.")
-                sys.exit()
-
-        self.hundred_random_questions = random.sample(questions, 100)
-
-        with open(RANDOM_questions_path, "w", encoding="utf-8") as f:
-            f.writelines(self.hundred_random_questions)
-
         self.timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 
         self.current_question_index = 0
+        self.question_id = None
+
+        self.id_to_category = {
+            "B-001": "Regulations and Policies",
+            "B-002": "Operating and Procedures",
+            "B-003": "Station Assembly, Practice and Safety",
+            "B-004": "Circuit Components",
+            "B-005": "Basic Electronics and Theory",
+            "B-006": "Feedlines and Antenna Systems",
+            "B-007": "Radio Wave Propagation",
+            "B-008": "Interference and Suppression"
+        }
 
         self.root = tk.Tk()
         self.root.title("Amateur Radio License Practice Test")
@@ -119,9 +144,12 @@ class GUI:
         self.dark_light_button = tk.Button(self.calculators_frame, text="Toggle Dark/Light Mode", command=self.toggle_dark_light_mode)
         self.dark_light_button.pack(side="left", pady=5)
 
+        self.question_id_label = tk.Label(self.root, text="Question ID: ", font=("Arial", 12))
+        self.question_id_label.pack(pady=5)
+
         self.question_label = tk.Label(self.root, text="", wraplength=400, font=("Arial", 14))
         self.question_label.pack(pady=20)
-        
+
         self.answers_frame = tk.Frame(self.root)
         self.answers_frame.pack(pady=10)
 
@@ -157,7 +185,7 @@ class GUI:
 
         self.next_button = tk.Button(self.root, text="Next Question", command=self.show_random_question)
         self.next_button.pack(pady=10)
-        
+
         self.correct_or_not_label = tk.Label(self.root, text="", font=("Arial", 12))
         self.correct_or_not_label.pack(pady=10)
 
@@ -178,6 +206,7 @@ class GUI:
         # line to derive question and answer from
         # qa_derive_from = random.choice(self.hundred_random_questions).split(";")
         qa_derive_from = self.hundred_random_questions[self.current_question_index].split(";")
+        self.question_id = qa_derive_from[self.question_id_index].strip()
         # print(f"DEBUG: qa_derive_from = {qa_derive_from}")  # Debug print to check the structure of the question data
         question = qa_derive_from[self.question_index].strip()
         # print(f"DEBUG: question = {question}")  # Debug print to check the extracted question
@@ -192,6 +221,7 @@ class GUI:
 
         self.question_label.config(text=question)
         # shuffle the answers but keep the correct answer text for checking
+        self.question_id_label.config(text=f"Question ID: {self.question_id}, Category: {self.id_to_category.get(self.question_id[:5], 'Unknown')}")
         shuffled = four_answers.copy()
         # for shuffle in shuffled:
         #     print(f"DEBUG: shuffle = {shuffle}")
@@ -302,6 +332,7 @@ class GUI:
         if self.dark_mode:
             # Switch to light mode
             self.root.config(bg=self.system_button_face)
+            self.question_id_label.config(bg=self.system_button_face, fg="black")
             self.question_label.config(bg=self.system_button_face, fg="black")
             for btn in self.choice_buttons:
                 btn.config(bg=self.system_button_face, fg="black", selectcolor=self.system_button_face)
@@ -314,10 +345,12 @@ class GUI:
             self.dark_light_button.config(bg=self.system_button_face, fg="black")
             self.check_answer_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
             self.next_button.config(bg=self.system_button_face, fg="black", disabledforeground="grey")
+            self.correct_or_not_label.config(bg=self.system_button_face, fg="black")
             self.answers_frame.config(bg=self.system_button_face)
         else:
             # Switch to dark mode
             self.root.config(bg="#102A43")
+            self.question_id_label.config(bg="#163A50", fg="#EAF4F4")
             self.question_label.config(bg="#163A50", fg="#EAF4F4")
             for btn in self.choice_buttons:
                 btn.config(bg="#102A43", fg="#EAF4F4", selectcolor="#1F6F78")
@@ -330,6 +363,7 @@ class GUI:
             self.dark_light_button.config(bg="#1F6F78", fg="#F4FBFB")
             self.check_answer_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
             self.next_button.config(bg="#1F6F78", fg="#F4FBFB", disabledforeground="darkgrey")
+            self.correct_or_not_label.config(bg="#102A43", fg="#EAF4F4")
             self.answers_frame.config(bg="#102A43")
         self.dark_mode = not self.dark_mode
 
