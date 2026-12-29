@@ -70,7 +70,7 @@ class GUI:
 
         try:
             with open(questions_path, encoding="utf-8") as f:
-                questions = [l for l in f.readlines() if l.strip()]
+                questions = [l for l in f.readlines() if l.strip()][1:] # 1: skips the header, python arrays start at 0
         except FileNotFoundError:
             if messagebox.askyesno("File Not Found", "The questions.txt file was not found.\n"
                                  "Would you like the program to download it?\n"):
