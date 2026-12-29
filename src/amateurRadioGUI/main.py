@@ -28,11 +28,11 @@ CONFIG_PATH = script_dir / "config" / "config.json"
 class Questions:
     def __init__(self):
         if not self.french_mode:
-                # english mode
-                self.question_index = 1
-                self.correct_answer_index = 2
-                self.four_answers_start_index = 2
-                self.four_answers_end_index = 5
+            # english mode
+            self.question_index = 1
+            self.correct_answer_index = 2
+            self.four_answers_start_index = 2
+            self.four_answers_end_index = 5
         else:
             self.question_index = 6
             self.correct_answer_index = 7
