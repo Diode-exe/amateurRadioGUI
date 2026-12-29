@@ -25,7 +25,7 @@ questions_path = script_dir / "data" / "questions.txt"
 RANDOM_questions_path = script_dir / "data" / "random_questions.txt"
 CONFIG_PATH = script_dir / "config" / "config.json"
 
-class Questions:
+class QuestionsGenerator:
     def __init__(self):
         self.hundred_random_questions = []
 
