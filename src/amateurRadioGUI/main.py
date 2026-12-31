@@ -26,10 +26,12 @@ RANDOM_questions_path = script_dir / "data" / "random_questions.txt"
 CONFIG_PATH = script_dir / "config" / "config.json"
 
 class QuestionsGenerator:
+    """Generates a randomized subset of questions from the main question pool."""
     def __init__(self):
         self.hundred_random_questions = []
 
     def generate_questions(self):
+        """Generate a randomized subset of 100 questions from the main question pool."""
         try:
             with open(questions_path, encoding="utf-8") as f:
                 questions = [l for l in f.readlines() if l.strip()][1:] # 1: skips the header, python arrays start at 0
